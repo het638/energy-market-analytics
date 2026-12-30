@@ -325,6 +325,8 @@ def build_model() -> dict:
 # neighbouring series). Every entity keeps its colour on every page.
 NAVY, NAVY_HOVER, TEXT, MUTED = "#14213D", "#22345A", "#14213D", "#5F6B7A"
 PAGE_BG, CARD_BG, BORDER = "#F4F6FA", "#FFFFFF", "#E3E8EF"
+CHART_BG, CHART_BORDER, GRID = "#EAF1FC", "#C7D8F0", "#CFDCEF"     # tinted chart cards
+KPI_BG, KPI_BORDER = "#D9E7FB", "#B5CCEE"                           # slightly stronger tint for KPI cards
 BLUE, YELLOW, GREEN, MAGENTA, VIOLET, ORANGE, RED, AQUA = (
     "#257de0", "#f2a600", "#008a17", "#ee7fac", "#6a4ce2", "#f47230", "#ec4647", "#00b894")
 GROUP_COLORS = {"Wind": BLUE, "Solar": YELLOW, "Biomasse & Wasser": GREEN,
@@ -428,10 +430,12 @@ class Visual:
         z = Visual.counter * 10
         vc = dict(self.vc)
         if self.card_style:
-            vc.setdefault("background", [{"properties": {"show": lit(True), "color": solid(CARD_BG),
+            vc.setdefault("background", [{"properties": {"show": lit(True), "color": solid(CHART_BG),
                                                          "transparency": lit(0)}}])
-            vc.setdefault("border", [{"properties": {"show": lit(True), "color": solid(BORDER),
+            vc.setdefault("border", [{"properties": {"show": lit(True), "color": solid(CHART_BORDER),
                                                      "radius": lit(10)}}])
+            vc.setdefault("dropShadow", [{"properties": {"show": lit(True), "color": solid("#9DB4D6"),
+                                                         "transparency": lit(70)}}])
         if self.title:
             vc["title"] = [{"properties": {"show": lit(True), "text": lit(self.title),
                                            "fontColor": solid(TEXT), "fontSize": lit(11)}}]
@@ -453,7 +457,7 @@ class Visual:
                 "innerPadding": lit(25)}}])
         if self.vtype in ("lineChart", "columnChart", "clusteredColumnChart", "clusteredBarChart"):
             self.objects.setdefault("valueAxis", [{"properties": {
-                "showAxisTitle": lit(False), "gridlineColor": solid("#E8ECF2")}}])
+                "showAxisTitle": lit(False), "gridlineColor": solid(GRID)}}])
             self.objects.setdefault("categoryAxis", [{"properties": {"showAxisTitle": lit(False)}}])
         if self.objects:
             single["objects"] = self.objects
@@ -597,8 +601,10 @@ def card(x, y, w, h, measure, value_color=TEXT):
     units = {"labelDisplayUnits": lit(0), "labelPrecision": lit(2)} if "(€)" in measure else {}
     v.style(labels=[{"properties": {"color": solid(value_color), "fontSize": lit(24), **units}}],
             categoryLabels=[{"properties": {"show": lit(False)}}])
-    v.vc["title"] = [{"properties": {"show": lit(True), "text": lit(measure), "fontColor": solid(MUTED),
+    v.vc["title"] = [{"properties": {"show": lit(True), "text": lit(measure), "fontColor": solid("#34507F"),
                                      "fontSize": lit(10)}}]
+    v.vc["background"] = [{"properties": {"show": lit(True), "color": solid(KPI_BG), "transparency": lit(0)}}]
+    v.vc["border"] = [{"properties": {"show": lit(True), "color": solid(KPI_BORDER), "radius": lit(10)}}]
     v.title = None
     return v
 
