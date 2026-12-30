@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+logs/
+*.pyc
+sql/*.local.sql
+SETUP_DATABASE.bat
+tools/background_preview.png

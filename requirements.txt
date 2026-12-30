@@ -1,0 +1,5 @@
+pandas>=2.2
+requests>=2.32
+mysql-connector-python>=9.0
+# only for tools/build_powerbi.py (background image)
+pillow>=10.0

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Energiemarkt"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f2690d9d-f55c-54e7-98cb-5cd2b1af13cc"
+  }
+}

@@ -1,0 +1,954 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "de-DE",
+    "sourceQueryCulture": "de-DE",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "fact_market_hourly",
+        "columns": [
+          {
+            "name": "ts_local",
+            "dataType": "dateTime",
+            "sourceColumn": "ts_local",
+            "formatString": "dd.MM.yyyy HH:mm"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour_of_day",
+            "dataType": "int64",
+            "sourceColumn": "hour_of_day",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price_eur_mwh",
+            "dataType": "double",
+            "sourceColumn": "price_eur_mwh",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "load_mwh",
+            "dataType": "double",
+            "sourceColumn": "load_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "solar_mwh",
+            "dataType": "double",
+            "sourceColumn": "solar_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "wind_onshore_mwh",
+            "dataType": "double",
+            "sourceColumn": "wind_onshore_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "wind_offshore_mwh",
+            "dataType": "double",
+            "sourceColumn": "wind_offshore_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "biomass_mwh",
+            "dataType": "double",
+            "sourceColumn": "biomass_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "hydro_mwh",
+            "dataType": "double",
+            "sourceColumn": "hydro_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "other_renew_mwh",
+            "dataType": "double",
+            "sourceColumn": "other_renew_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "lignite_mwh",
+            "dataType": "double",
+            "sourceColumn": "lignite_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "hard_coal_mwh",
+            "dataType": "double",
+            "sourceColumn": "hard_coal_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "gas_mwh",
+            "dataType": "double",
+            "sourceColumn": "gas_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "nuclear_mwh",
+            "dataType": "double",
+            "sourceColumn": "nuclear_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "other_conv_mwh",
+            "dataType": "double",
+            "sourceColumn": "other_conv_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "pumped_storage_mwh",
+            "dataType": "double",
+            "sourceColumn": "pumped_storage_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "renewable_mwh",
+            "dataType": "double",
+            "sourceColumn": "renewable_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "conventional_mwh",
+            "dataType": "double",
+            "sourceColumn": "conventional_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "residual_load_mwh",
+            "dataType": "double",
+            "sourceColumn": "residual_load_mwh",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "is_negative_price",
+            "dataType": "int64",
+            "sourceColumn": "is_negative_price",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_market_hourly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // ODBC instead of the MySQL connector: works without registering Connector/NET",
+                "    Source = Odbc.DataSource(\"driver={\" & MySQLOdbcDriver & \"};server=\" & MySQLServer & \";port=3306;database=\" & MySQLDatabase, [HierarchicalNavigation=true]),",
+                "    Database = Source{[Name=MySQLDatabase]}[Data],",
+                "    Data = Database{[Name=\"fact_market_hourly\"]}[Data],",
+                "    Selected = Table.SelectColumns(Data, {\"ts_local\", \"date_key\", \"hour_of_day\", \"price_eur_mwh\", \"load_mwh\", \"solar_mwh\", \"wind_onshore_mwh\", \"wind_offshore_mwh\", \"biomass_mwh\", \"hydro_mwh\", \"other_renew_mwh\", \"lignite_mwh\", \"hard_coal_mwh\", \"gas_mwh\", \"nuclear_mwh\", \"other_conv_mwh\", \"pumped_storage_mwh\", \"renewable_mwh\", \"conventional_mwh\", \"residual_load_mwh\", \"is_negative_price\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"ts_local\", type datetime}, {\"date_key\", Int64.Type}, {\"hour_of_day\", Int64.Type}, {\"price_eur_mwh\", type number}, {\"load_mwh\", type number}, {\"solar_mwh\", type number}, {\"wind_onshore_mwh\", type number}, {\"wind_offshore_mwh\", type number}, {\"biomass_mwh\", type number}, {\"hydro_mwh\", type number}, {\"other_renew_mwh\", type number}, {\"lignite_mwh\", type number}, {\"hard_coal_mwh\", type number}, {\"gas_mwh\", type number}, {\"nuclear_mwh\", type number}, {\"other_conv_mwh\", type number}, {\"pumped_storage_mwh\", type number}, {\"renewable_mwh\", type number}, {\"conventional_mwh\", type number}, {\"residual_load_mwh\", type number}, {\"is_negative_price\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_generation_hourly",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour_of_day",
+            "dataType": "int64",
+            "sourceColumn": "hour_of_day",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "series_id",
+            "dataType": "int64",
+            "sourceColumn": "series_id",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "generation_mwh",
+            "dataType": "double",
+            "sourceColumn": "generation_mwh",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_generation_hourly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // ODBC instead of the MySQL connector: works without registering Connector/NET",
+                "    Source = Odbc.DataSource(\"driver={\" & MySQLOdbcDriver & \"};server=\" & MySQLServer & \";port=3306;database=\" & MySQLDatabase, [HierarchicalNavigation=true]),",
+                "    Database = Source{[Name=MySQLDatabase]}[Data],",
+                "    Data = Database{[Name=\"fact_generation_hourly\"]}[Data],",
+                "    Selected = Table.SelectColumns(Data, {\"date_key\", \"hour_of_day\", \"series_id\", \"generation_mwh\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"date_key\", Int64.Type}, {\"hour_of_day\", Int64.Type}, {\"series_id\", Int64.Type}, {\"generation_mwh\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_series",
+        "columns": [
+          {
+            "name": "series_id",
+            "dataType": "int64",
+            "sourceColumn": "series_id",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name_de",
+            "dataType": "string",
+            "sourceColumn": "name_de",
+            "summarizeBy": "none",
+            "sortByColumn": "sort_order"
+          },
+          {
+            "name": "name_en",
+            "dataType": "string",
+            "sourceColumn": "name_en",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "series_type",
+            "dataType": "string",
+            "sourceColumn": "series_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sort_order",
+            "dataType": "int64",
+            "sourceColumn": "sort_order",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "group_de",
+            "dataType": "string",
+            "sourceColumn": "group_de",
+            "summarizeBy": "none",
+            "sortByColumn": "group_sort"
+          },
+          {
+            "name": "group_sort",
+            "dataType": "int64",
+            "sourceColumn": "group_sort",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_series",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // ODBC instead of the MySQL connector: works without registering Connector/NET",
+                "    Source = Odbc.DataSource(\"driver={\" & MySQLOdbcDriver & \"};server=\" & MySQLServer & \";port=3306;database=\" & MySQLDatabase, [HierarchicalNavigation=true]),",
+                "    Database = Source{[Name=MySQLDatabase]}[Data],",
+                "    Data = Database{[Name=\"dim_series\"]}[Data],",
+                "    Selected = Table.SelectColumns(Data, {\"series_id\", \"name_de\", \"name_en\", \"series_type\", \"category\", \"sort_order\", \"group_de\", \"group_sort\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"series_id\", Int64.Type}, {\"name_de\", type text}, {\"name_en\", type text}, {\"series_type\", type text}, {\"category\", type text}, {\"sort_order\", Int64.Type}, {\"group_de\", type text}, {\"group_sort\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "formatString": "dd.MM.yyyy",
+            "isKey": true
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_name_de",
+            "dataType": "string",
+            "sourceColumn": "month_name_de",
+            "summarizeBy": "none",
+            "sortByColumn": "month"
+          },
+          {
+            "name": "year_month_label",
+            "dataType": "string",
+            "sourceColumn": "year_month_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "iso_week",
+            "dataType": "int64",
+            "sourceColumn": "iso_week",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weekday_num",
+            "dataType": "int64",
+            "sourceColumn": "weekday_num",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weekday_name_de",
+            "dataType": "string",
+            "sourceColumn": "weekday_name_de",
+            "summarizeBy": "none",
+            "sortByColumn": "weekday_num"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_holiday",
+            "dataType": "int64",
+            "sourceColumn": "is_holiday",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "holiday_name",
+            "dataType": "string",
+            "sourceColumn": "holiday_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_workday",
+            "dataType": "int64",
+            "sourceColumn": "is_workday",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "season_de",
+            "dataType": "string",
+            "sourceColumn": "season_de",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_start",
+            "dataType": "dateTime",
+            "sourceColumn": "month_start",
+            "formatString": "MMM yy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // ODBC instead of the MySQL connector: works without registering Connector/NET",
+                "    Source = Odbc.DataSource(\"driver={\" & MySQLOdbcDriver & \"};server=\" & MySQLServer & \";port=3306;database=\" & MySQLDatabase, [HierarchicalNavigation=true]),",
+                "    Database = Source{[Name=MySQLDatabase]}[Data],",
+                "    Data = Database{[Name=\"dim_date\"]}[Data],",
+                "    Selected = Table.SelectColumns(Data, {\"date_key\", \"full_date\", \"year\", \"quarter\", \"month\", \"month_name_de\", \"year_month_label\", \"iso_week\", \"weekday_num\", \"weekday_name_de\", \"is_weekend\", \"is_holiday\", \"holiday_name\", \"is_workday\", \"season_de\", \"month_start\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"date_key\", Int64.Type}, {\"full_date\", type date}, {\"year\", Int64.Type}, {\"quarter\", Int64.Type}, {\"month\", Int64.Type}, {\"month_name_de\", type text}, {\"year_month_label\", type text}, {\"iso_week\", Int64.Type}, {\"weekday_num\", Int64.Type}, {\"weekday_name_de\", type text}, {\"is_weekend\", Int64.Type}, {\"is_holiday\", Int64.Type}, {\"holiday_name\", type text}, {\"is_workday\", Int64.Type}, {\"season_de\", type text}, {\"month_start\", type date}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "v_daily_price_spread",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "avg_price_eur_mwh",
+            "dataType": "double",
+            "sourceColumn": "avg_price_eur_mwh",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "avg_cheapest6_eur_mwh",
+            "dataType": "double",
+            "sourceColumn": "avg_cheapest6_eur_mwh",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "avg_expensive6_eur_mwh",
+            "dataType": "double",
+            "sourceColumn": "avg_expensive6_eur_mwh",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "spread_eur_mwh",
+            "dataType": "double",
+            "sourceColumn": "spread_eur_mwh",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_daily_price_spread",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // ODBC instead of the MySQL connector: works without registering Connector/NET",
+                "    Source = Odbc.DataSource(\"driver={\" & MySQLOdbcDriver & \"};server=\" & MySQLServer & \";port=3306;database=\" & MySQLDatabase, [HierarchicalNavigation=true]),",
+                "    Database = Source{[Name=MySQLDatabase]}[Data],",
+                "    Data = Database{[Name=\"v_daily_price_spread\"]}[Data],",
+                "    Selected = Table.SelectColumns(Data, {\"date_key\", \"avg_price_eur_mwh\", \"avg_cheapest6_eur_mwh\", \"avg_expensive6_eur_mwh\", \"spread_eur_mwh\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"date_key\", Int64.Type}, {\"avg_price_eur_mwh\", type number}, {\"avg_cheapest6_eur_mwh\", type number}, {\"avg_expensive6_eur_mwh\", type number}, {\"spread_eur_mwh\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_negative_price_hours",
+        "columns": [
+          {
+            "name": "ts_local",
+            "dataType": "dateTime",
+            "sourceColumn": "ts_local",
+            "formatString": "dd.MM.yyyy HH:mm"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour_of_day",
+            "dataType": "int64",
+            "sourceColumn": "hour_of_day",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price_eur_mwh",
+            "dataType": "double",
+            "sourceColumn": "price_eur_mwh",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "solar_pct_of_load",
+            "dataType": "double",
+            "sourceColumn": "solar_pct_of_load",
+            "formatString": "0.0"
+          },
+          {
+            "name": "wind_pct_of_load",
+            "dataType": "double",
+            "sourceColumn": "wind_pct_of_load",
+            "formatString": "0.0"
+          },
+          {
+            "name": "renewable_pct_of_load",
+            "dataType": "double",
+            "sourceColumn": "renewable_pct_of_load",
+            "formatString": "0.0"
+          },
+          {
+            "name": "main_driver",
+            "dataType": "string",
+            "sourceColumn": "main_driver",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_negative_price_hours",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // ODBC instead of the MySQL connector: works without registering Connector/NET",
+                "    Source = Odbc.DataSource(\"driver={\" & MySQLOdbcDriver & \"};server=\" & MySQLServer & \";port=3306;database=\" & MySQLDatabase, [HierarchicalNavigation=true]),",
+                "    Database = Source{[Name=MySQLDatabase]}[Data],",
+                "    Data = Database{[Name=\"v_negative_price_hours\"]}[Data],",
+                "    Selected = Table.SelectColumns(Data, {\"ts_local\", \"date_key\", \"hour_of_day\", \"price_eur_mwh\", \"solar_pct_of_load\", \"wind_pct_of_load\", \"renewable_pct_of_load\", \"main_driver\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"ts_local\", type datetime}, {\"date_key\", Int64.Type}, {\"hour_of_day\", Int64.Type}, {\"price_eur_mwh\", type number}, {\"solar_pct_of_load\", type number}, {\"wind_pct_of_load\", type number}, {\"renewable_pct_of_load\", type number}, {\"main_driver\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_dq_latest",
+        "columns": [
+          {
+            "name": "checked_at",
+            "dataType": "dateTime",
+            "sourceColumn": "checked_at",
+            "formatString": "dd.MM.yyyy HH:mm"
+          },
+          {
+            "name": "check_name",
+            "dataType": "string",
+            "sourceColumn": "check_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "series_name",
+            "dataType": "string",
+            "sourceColumn": "series_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "detail",
+            "dataType": "string",
+            "sourceColumn": "detail",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_dq_latest",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // ODBC instead of the MySQL connector: works without registering Connector/NET",
+                "    Source = Odbc.DataSource(\"driver={\" & MySQLOdbcDriver & \"};server=\" & MySQLServer & \";port=3306;database=\" & MySQLDatabase, [HierarchicalNavigation=true]),",
+                "    Database = Source{[Name=MySQLDatabase]}[Data],",
+                "    Data = Database{[Name=\"v_dq_latest\"]}[Data],",
+                "    Selected = Table.SelectColumns(Data, {\"checked_at\", \"check_name\", \"series_name\", \"status\", \"detail\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"checked_at\", type datetime}, {\"check_name\", type text}, {\"series_name\", type text}, {\"status\", type text}, {\"detail\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Kennzahlen",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Hilfsspalte",
+            "dataType": "int64",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Hilfsspalte]",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Kennzahlen",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "ROW(\"Hilfsspalte\", 0)"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ø Strompreis (€/MWh)",
+            "expression": "AVERAGE('fact_market_hourly'[price_eur_mwh])",
+            "displayFolder": "Preis",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Min. Strompreis (€/MWh)",
+            "expression": "MIN('fact_market_hourly'[price_eur_mwh])",
+            "displayFolder": "Preis",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Max. Strompreis (€/MWh)",
+            "expression": "MAX('fact_market_hourly'[price_eur_mwh])",
+            "displayFolder": "Preis",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Preisvolatilität (€/MWh)",
+            "expression": "STDEVX.P('fact_market_hourly', 'fact_market_hourly'[price_eur_mwh])",
+            "displayFolder": "Preis",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Ø Strompreis Vorjahr (€/MWh)",
+            "expression": "CALCULATE([Ø Strompreis (€/MWh)], SAMEPERIODLASTYEAR('dim_date'[full_date]))",
+            "displayFolder": "Preis",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Preisänderung ggü. Vorjahr",
+            "expression": "DIVIDE([Ø Strompreis (€/MWh)] - [Ø Strompreis Vorjahr (€/MWh)], [Ø Strompreis Vorjahr (€/MWh)])",
+            "displayFolder": "Preis",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Stunden mit negativem Preis",
+            "expression": "SUM('fact_market_hourly'[is_negative_price]) + 0",
+            "displayFolder": "Negative Preise",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Anteil negativer Stunden",
+            "expression": "DIVIDE([Stunden mit negativem Preis], COUNTROWS('fact_market_hourly'))",
+            "displayFolder": "Negative Preise",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Negative Stunden (Detail)",
+            "expression": "COUNTROWS('v_negative_price_hours')",
+            "displayFolder": "Negative Preise",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Stromverbrauch (TWh)",
+            "expression": "DIVIDE(SUM('fact_market_hourly'[load_mwh]), 1000000)",
+            "displayFolder": "Erzeugung & Verbrauch",
+            "formatString": "#,##0.0"
+          },
+          {
+            "name": "Erneuerbaren-Anteil",
+            "expression": "DIVIDE(SUM('fact_market_hourly'[renewable_mwh]), SUM('fact_market_hourly'[renewable_mwh]) + SUM('fact_market_hourly'[conventional_mwh]))",
+            "displayFolder": "Erzeugung & Verbrauch",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Solar-Anteil",
+            "expression": "DIVIDE(SUM('fact_market_hourly'[solar_mwh]), SUM('fact_market_hourly'[renewable_mwh]) + SUM('fact_market_hourly'[conventional_mwh]))",
+            "displayFolder": "Erzeugung & Verbrauch",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Wind-Anteil",
+            "expression": "DIVIDE(SUM('fact_market_hourly'[wind_onshore_mwh]) + SUM('fact_market_hourly'[wind_offshore_mwh]), SUM('fact_market_hourly'[renewable_mwh]) + SUM('fact_market_hourly'[conventional_mwh]))",
+            "displayFolder": "Erzeugung & Verbrauch",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Erzeugung (GWh)",
+            "expression": "DIVIDE(SUM('fact_generation_hourly'[generation_mwh]), 1000)",
+            "displayFolder": "Erzeugung & Verbrauch",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ø Solar (MWh/h)",
+            "expression": "AVERAGE('fact_market_hourly'[solar_mwh])",
+            "displayFolder": "Erzeugung & Verbrauch",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ø Wind (MWh/h)",
+            "expression": "AVERAGEX('fact_market_hourly', 'fact_market_hourly'[wind_onshore_mwh] + 'fact_market_hourly'[wind_offshore_mwh])",
+            "displayFolder": "Erzeugung & Verbrauch",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ø Verbrauch (MWh/h)",
+            "expression": "AVERAGE('fact_market_hourly'[load_mwh])",
+            "displayFolder": "Erzeugung & Verbrauch",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Tagesverbrauch (Auswahl)",
+            "expression": "SELECTEDVALUE('Tagesverbrauch'[Tagesverbrauch (MWh)], 100)",
+            "displayFolder": "Lastverschiebung",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Verschiebung (Auswahl)",
+            "expression": "SELECTEDVALUE('Lastverschiebung'[Lastverschiebung (%)], 0.2)",
+            "displayFolder": "Lastverschiebung",
+            "formatString": "0%"
+          },
+          {
+            "name": "Ø Tages-Spread (€/MWh)",
+            "expression": "AVERAGE('v_daily_price_spread'[spread_eur_mwh])",
+            "displayFolder": "Lastverschiebung",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Stromkosten ohne Verschiebung (€)",
+            "expression": "SUMX('v_daily_price_spread', 'v_daily_price_spread'[avg_price_eur_mwh] * [Tagesverbrauch (Auswahl)])",
+            "displayFolder": "Lastverschiebung",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ersparnis Lastverschiebung (€)",
+            "expression": "[Tagesverbrauch (Auswahl)] * [Verschiebung (Auswahl)] * SUM('v_daily_price_spread'[spread_eur_mwh])",
+            "displayFolder": "Lastverschiebung",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ersparnis (%)",
+            "expression": "DIVIDE([Ersparnis Lastverschiebung (€)], [Stromkosten ohne Verschiebung (€)])",
+            "displayFolder": "Lastverschiebung",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Datenstand",
+            "expression": "\"Datenstand: \" & FORMAT(CALCULATE(MAX('fact_market_hourly'[ts_local]), REMOVEFILTERS()), \"dd.MM.yyyy\")",
+            "displayFolder": "Info"
+          },
+          {
+            "name": "Auswahl Zeitraum",
+            "expression": "VAR n = COUNTROWS(VALUES('dim_date'[year])) RETURN IF(ISFILTERED('dim_date'[year]) && n = 1, \"Auswahl: Jahr \" & SELECTEDVALUE('dim_date'[year]), IF(ISFILTERED('dim_date'[year]), \"Auswahl: \" & CONCATENATEX(VALUES('dim_date'[year]), 'dim_date'[year], \", \", 'dim_date'[year], ASC), \"Auswahl: alle Jahre\"))",
+            "displayFolder": "Info"
+          },
+          {
+            "name": "Δ Strompreis",
+            "expression": "VAR cur = [Ø Strompreis (€/MWh)] VAR prev = [Ø Strompreis Vorjahr (€/MWh)] VAR d = DIVIDE(cur - prev, prev) RETURN IF(NOT HASONEVALUE('dim_date'[year]), \"Jahr wählen → Vorjahresvergleich\", IF(ISBLANK(prev), \"kein Vorjahr in den Daten\", IF(d >= 0, \"▲ \", \"▼ \") & FORMAT(d, \"+0.0%;-0.0%\") & \" ggü. Vorjahr\"))",
+            "displayFolder": "Vorjahr"
+          },
+          {
+            "name": "Δ Strompreis Farbe",
+            "expression": "VAR d = [Ø Strompreis (€/MWh)] - [Ø Strompreis Vorjahr (€/MWh)] RETURN IF(NOT HASONEVALUE('dim_date'[year]) || ISBLANK([Ø Strompreis Vorjahr (€/MWh)]), \"#5F6B7A\", IF(d > 0, \"#dc3c3d\", \"#0a8a1f\"))",
+            "displayFolder": "Vorjahr"
+          },
+          {
+            "name": "Δ Negative Stunden",
+            "expression": "VAR cur = [Stunden mit negativem Preis] VAR prevRows = CALCULATE(COUNTROWS('fact_market_hourly'), SAMEPERIODLASTYEAR('dim_date'[full_date])) VAR prev = CALCULATE([Stunden mit negativem Preis], SAMEPERIODLASTYEAR('dim_date'[full_date])) RETURN IF(NOT HASONEVALUE('dim_date'[year]), \"Jahr wählen → Vorjahresvergleich\", IF(ISBLANK(prevRows), \"kein Vorjahr in den Daten\", IF(cur >= prev, \"▲ \", \"▼ \") & FORMAT(cur - prev, \"+#,##0;-#,##0\") & \" Std. ggü. Vorjahr\"))",
+            "displayFolder": "Vorjahr"
+          },
+          {
+            "name": "Δ Erneuerbaren-Anteil",
+            "expression": "VAR cur = [Erneuerbaren-Anteil] VAR prev = CALCULATE([Erneuerbaren-Anteil], SAMEPERIODLASTYEAR('dim_date'[full_date])) RETURN IF(NOT HASONEVALUE('dim_date'[year]), \"Jahr wählen → Vorjahresvergleich\", IF(ISBLANK(prev), \"kein Vorjahr in den Daten\", IF(cur >= prev, \"▲ \", \"▼ \") & FORMAT((cur - prev) * 100, \"+0.0;-0.0\") & \" Prozentpunkte\"))",
+            "displayFolder": "Vorjahr"
+          },
+          {
+            "name": "Δ Erneuerbaren-Anteil Farbe",
+            "expression": "VAR prev = CALCULATE([Erneuerbaren-Anteil], SAMEPERIODLASTYEAR('dim_date'[full_date])) RETURN IF(NOT HASONEVALUE('dim_date'[year]) || ISBLANK(prev), \"#5F6B7A\", IF([Erneuerbaren-Anteil] >= prev, \"#0a8a1f\", \"#dc3c3d\"))",
+            "displayFolder": "Vorjahr"
+          },
+          {
+            "name": "Δ Stromverbrauch",
+            "expression": "VAR cur = [Stromverbrauch (TWh)] VAR prev = CALCULATE([Stromverbrauch (TWh)], SAMEPERIODLASTYEAR('dim_date'[full_date])) VAR d = DIVIDE(cur - prev, prev) RETURN IF(NOT HASONEVALUE('dim_date'[year]), \"Jahr wählen → Vorjahresvergleich\", IF(ISBLANK(prev), \"kein Vorjahr in den Daten\", IF(d >= 0, \"▲ \", \"▼ \") & FORMAT(d, \"+0.0%;-0.0%\") & \" ggü. Vorjahr\"))",
+            "displayFolder": "Vorjahr"
+          },
+          {
+            "name": "DQ Checks PASS",
+            "expression": "CALCULATE(COUNTROWS('v_dq_latest'), 'v_dq_latest'[status] = \"PASS\") + 0",
+            "displayFolder": "Datenqualität",
+            "formatString": "0"
+          },
+          {
+            "name": "DQ Checks WARN",
+            "expression": "CALCULATE(COUNTROWS('v_dq_latest'), 'v_dq_latest'[status] = \"WARN\") + 0",
+            "displayFolder": "Datenqualität",
+            "formatString": "0"
+          },
+          {
+            "name": "DQ Checks FAIL",
+            "expression": "CALCULATE(COUNTROWS('v_dq_latest'), 'v_dq_latest'[status] = \"FAIL\") + 0",
+            "displayFolder": "Datenqualität",
+            "formatString": "0"
+          }
+        ]
+      },
+      {
+        "name": "Tagesverbrauch",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Tagesverbrauch (MWh)",
+            "dataType": "int64",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Tagesverbrauch",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "GENERATESERIES(10, 500, 10)"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lastverschiebung",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Lastverschiebung (%)",
+            "dataType": "double",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "formatString": "0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Lastverschiebung",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "GENERATESERIES(0, 0.25, 0.05)"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "9bb23c5a-c641-5e65-b2c9-c99860bf80c8",
+        "fromTable": "fact_market_hourly",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "b32ab74b-6598-58a2-8329-91bf550d8309",
+        "fromTable": "fact_generation_hourly",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "37e8eb9d-4731-5f08-9540-7ce350561ceb",
+        "fromTable": "fact_generation_hourly",
+        "fromColumn": "series_id",
+        "toTable": "dim_series",
+        "toColumn": "series_id"
+      },
+      {
+        "name": "638a9337-232f-5818-8431-3f41006e104e",
+        "fromTable": "v_daily_price_spread",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "6fa85ea4-6a88-5616-8234-a74fd53f3647",
+        "fromTable": "v_negative_price_hours",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "MySQLServer",
+        "kind": "m",
+        "expression": "\"localhost\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "MySQLOdbcDriver",
+        "kind": "m",
+        "expression": "\"MySQL ODBC 9.7 Unicode Driver\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "MySQLDatabase",
+        "kind": "m",
+        "expression": "\"energy_market\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"MySQLServer\", \"MySQLDatabase\", \"MySQLOdbcDriver\", \"fact_market_hourly\", \"fact_generation_hourly\", \"dim_series\", \"dim_date\", \"v_daily_price_spread\", \"v_negative_price_hours\", \"v_dq_latest\"]"
+      }
+    ]
+  }
+}
