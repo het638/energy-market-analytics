@@ -6,3 +6,4 @@ logs/
 sql/*.local.sql
 SETUP_DATABASE.bat
 tools/background_preview.png
+PROJECT_EXPLAINED.md
