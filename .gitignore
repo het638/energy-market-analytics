@@ -7,3 +7,4 @@ sql/*.local.sql
 SETUP_DATABASE.bat
 tools/background_preview.png
 PROJECT_EXPLAINED.md
+PROJECT_EXPLAINED.pdf
